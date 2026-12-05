@@ -1,6 +1,6 @@
 # Uniform Sub-Two-Thirds Path Decomposition Bounds for Regular and Bounded-Ratio Graphs (Lean 4)
 
-This repository contains a standalone Lean 4.35.0 formalization of unconditional edge-disjoint path decomposition upper bounds strictly below $\frac{2}{3}n$ toward **Gallai's Path Decomposition Conjecture** (1966; [Erdős Problem #583](https://www.erdosproblems.com/583)), breaking the universal $\lfloor 2n/3 \rfloor$ barrier of Yan (1998) and Dean–Kouider (2000) for two broad graph classes:
+This repository contains a standalone Lean 4.35.0 formalization toward **Gallai's Path Decomposition Conjecture** (1966; [Erdős Problem #583](https://www.erdosproblems.com/583)) that improves the linear coefficient $\frac{2}{3}$ of the universal $\lfloor 2n/3 \rfloor$ benchmark of Yan (1998) and Dean–Kouider (2000) for two broad graph classes: a uniform improvement in the linear coefficient for regular graphs, and an asymptotic improvement for each fixed degree ratio $K \ge 1$ in the connected bounded-ratio class with the additive $+1$ retained (so the integer path-count bounds strictly beat $\lfloor 2n/3 \rfloor$ asymptotically rather than at every small finite graph order):
 
 1. **Uniform-in-$d$ Regular Bound (`GallaiPathDecomposition.gallai_regular_path_bound`):**
    Every $d$-regular finite simple graph $G$ on $n$ vertices with $d \ge 4$ (even or odd, connected or disconnected) decomposes into pairwise edge-disjoint nonempty simple paths `parts` satisfying
@@ -21,7 +21,7 @@ This repository contains a standalone Lean 4.35.0 formalization of unconditional
 
    $$|\mathrm{parts}| \le \left(\frac{2}{3} - \frac{1}{120000 K^2}\right) n + 1.$$
 
-Lean 4.35.0 verifies every proof with zero `sorry` outside [`Challenge.lean`](Challenge.lean), zero `native_decide`, and only the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Gallai's full conjecture $p(G) \le \lceil n/2 \rceil$ and a universal sub-$\frac{2}{3}n$ slope for all connected graphs without degree-ratio hypotheses remain open.
+Lean 4.35.0 verifies every proof with zero `sorry` outside [`Challenge.lean`](Challenge.lean), zero `native_decide`, and only the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Gallai's full conjecture $p(G) \le \lceil n/2 \rceil$ and a universal sub-$\frac{2}{3}$ linear slope for all connected graphs without degree-ratio hypotheses remain open.
 
 ## Mathematical context and novelty boundary
 
@@ -34,7 +34,7 @@ Lean 4.35.0 verifies every proof with zero `sorry` outside [`Challenge.lean`](Ch
   For regular graphs, prior exact results required large girth and edge-disjoint perfect matchings (Botler–Jiménez, [*Discrete Math.* 340(6), 2017](https://doi.org/10.1016/j.disc.2016.09.029)), linear minimum degree (Girão–Granet–Kühn–Osthus, [*J. Lond. Math. Soc.* 104(3), 2021](https://doi.org/10.1112/jlms.12455)), or small maximum degree $\Delta \le 5$ (Bonamy–Perrett, [*Discrete Math.* 342(5), 2019](https://doi.org/10.1016/j.disc.2019.01.005)); Montgomery–Müyesser–Pokrovskiy–Sudakov ([`arXiv:2406.02514`](https://arxiv.org/abs/2406.02514)) proved approximate decompositions leaving $\varepsilon nd$ uncovered edges. Chu and Wang ([*Discrete Math.* 349, 114830, 2026](https://doi.org/10.1016/j.disc.2025.114830); [`arXiv:2510.12806`](https://arxiv.org/abs/2510.12806)) proved the sharper $s + \lceil s/6 \rceil$ cycle-star bound (Lemmas 2.3–2.4) and used distance-$\ge 3$ vertex deletion (Theorem 1.4); combined with greedy packing and Dean–Kouider, that method yields $d$-dependent bounds $(2/3 - c(d)) n$ with $c(d) = \Theta(1/d) \to 0$ for fixed even $d \ge 4$ (and recovers the explicit $d = 6$ and $d = 8$ slopes).
 - **What is new here:**
   1. The **general subset-deletion inequality** (`subset_deletion_general`) handles arbitrary vertex subsets $I \subseteq V(G)$, accounting for internal residual edges $E(G[I])$ and external multi-hit or odd-degree vertices; pairing it with an exact finite Bernoulli weighted sum (`bernoulli_subset_deletion_bound`) for even $d \ge 36$ and distance-$\ge 3$ packing for even $4 \le d \le 34$ eliminates the $1/d$ decay and yields the **uniform-in-$d$** constant $1/3456$ across all $d \ge 4$.
-  2. The **Degree-2 Path Extraction Lemma** (`deg_pair_path_extraction`) handles high-multiplicity degree-$2$ vertices (open chains, closed loops, pendant triangles, and isolated degree-$2$ vertices via $K_{2,4}$ extraction, connected $T$-join pairing, and rooted spanning-tree independent-set pairing), extending the sub-$\frac{2}{3}n$ slope to all connected graphs with $\Delta(G) \le K \bar{d}(G)$.
+  2. The **Degree-2 Path Extraction Lemma** (`deg_pair_path_extraction`) handles high-multiplicity degree-$2$ vertices (open chains, closed loops, pendant triangles, and isolated degree-$2$ vertices via $K_{2,4}$ extraction, connected $T$-join pairing, and rooted spanning-tree independent-set pairing), extending the asymptotic sub-$\frac{2}{3}$ linear slope (with additive $+1$) to all connected graphs with $\Delta(G) \le K \bar{d}(G)$.
 
 ## Compared headline theorems
 

@@ -14,8 +14,9 @@ simple graph on `n` vertices decomposes into at most `⌈n / 2⌉` edge-disjoint
 best universal upper bound for general finite simple graphs is `⌊2n / 3⌋` (Yan 1998;
 Dean–Kouider 2000).
 
-This challenge states three edge-disjoint path decomposition upper bounds breaking the `2n / 3`
-barrier:
+This challenge states three edge-disjoint path decomposition upper bounds that improve the
+linear coefficient `2 / 3` (uniformly in `d` for regular graphs, and asymptotically for each
+fixed `ratio ≥ 1` in the connected bounded-ratio class with the additive `+ 1` retained):
 1. `gallai_regular_path_bound`: every `d`-regular simple graph with `d ≥ 4` (even or odd,
    connected or disconnected) decomposes into at most `(2 / 3 - 1 / 3456) * n = (2303 / 3456) * n`
    simple paths, uniformly in `d`.
