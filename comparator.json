@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GallaiPathDecomposition.gallai_regular_path_bound",
+    "GallaiPathDecomposition.gallai_connected_regular_path_bound",
+    "GallaiPathDecomposition.gallai_connected_bounded_ratio_path_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "title": "Uniform Sub-Two-Thirds Path Decomposition Bounds for Regular and Bounded-Ratio Graphs (Lean 4)",
+  "description": "Standalone Lean 4.35.0 formalization breaking the universal floor(2n/3) path decomposition barrier of Yan (1998) and Dean-Kouider (2000) toward Gallai's Path Decomposition Conjecture (Erdos Problem #583). Proves uniformly in d that every d-regular finite simple graph on n vertices with d >= 4 (and every connected d-regular graph on n >= 4 vertices) decomposes into at most (2303 / 3456) * n = (2/3 - 1/3456) * n edge-disjoint nonempty simple paths, and that for every rational K >= 1, every connected finite simple graph on n >= 4 vertices satisfying Delta(G) <= K * avgDeg(G) decomposes into at most (2/3 - 1 / (120000 * K^2)) * n + 1 edge-disjoint nonempty simple paths. Verified over Mathlib v4.35.0 using only standard Lean axioms (propext, Classical.choice, Quot.sound) with zero sorry outside Challenge.lean and zero native_decide.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "graph theory",
+    "Gallai's conjecture",
+    "path decomposition",
+    "regular graphs",
+    "Erdos problem 583"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/S0012-365X(99)00167-3",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.disc.2025.114830",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2510.12806",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1002/jgt.3190040207",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1006/jctb.1996.0012",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.jctb.2004.09.008",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1002/jgt.21735",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.disc.2016.09.029",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.disc.2019.01.005",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1112/jlms.12455",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2406.02514",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

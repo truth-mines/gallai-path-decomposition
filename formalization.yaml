@@ -1,0 +1,339 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: >-
+    Uniform Sub-Two-Thirds Path Decomposition Bounds for Regular and Bounded-Ratio Graphs
+  description: >-
+    Standalone Lean 4.35.0 formalization proving unconditional edge-disjoint path decomposition
+    upper bounds strictly below the universal floor(2n/3) barrier of Yan (1998) and Dean-Kouider
+    (2000) toward Gallai's Path Decomposition Conjecture (1966; Erdos Problem #583). The three
+    Palomar Comparator-checked headline theorems in Challenge.lean establish: (1) every d-regular
+    finite simple graph on n vertices with d >= 4 (even or odd, connected or disconnected)
+    decomposes into at most (2303 / 3456) * n = (2/3 - 1/3456) * n edge-disjoint nonempty simple
+    paths, uniformly in d (gallai_regular_path_bound); (2) every connected d-regular finite simple
+    graph on n >= 4 vertices satisfies the same (2303 / 3456) * n bound for all degrees d
+    (gallai_connected_regular_path_bound); and (3) for every rational ratio >= 1, every connected
+    finite simple graph on n >= 4 vertices with Delta(G) <= ratio * avgDeg(G) (equivalently
+    Delta(G) * n <= 2 * ratio * |E(G)|) decomposes into at most
+    (2/3 - 1 / (120000 * ratio^2)) * n + 1 edge-disjoint nonempty simple paths
+    (gallai_connected_bounded_ratio_path_bound). Supporting library modules reprove classical
+    foundations (Lovasz 1968, Pyber 1996, a 4-cycle star bound, and Dean-Kouider 2000 Theorem 1)
+    as internal building blocks, not claimed as novel, and also export the bounded maximum-degree
+    corollary and explicit d = 6 (24/37) and d = 8 (127/195) bounds. Every proof uses only the
+    three standard Lean axioms (propext, Classical.choice, Quot.sound) with zero sorry outside
+    Challenge.lean and zero native_decide. Gallai's full ceil(n/2) conjecture and a universal
+    connected sub-2n/3 slope without degree-ratio hypotheses remain open.
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - 05C70
+    - 05C38
+    - 05C35
+    - 05C07
+sources:
+  - title: >-
+      Uniform sub-two-thirds path decomposition bounds for regular and connected bounded-ratio
+      graphs via general subset deletion, finite Bernoulli averaging, and degree-two extraction
+    type: original-proof
+    relationship: other
+    note: >-
+      Self-contained Lean 4.35.0 proof establishing two main sub-2n/3 results: (i) the uniform-in-d
+      bound p(G) <= (2303 / 3456) * n = (2/3 - 1/3456) * n for all d-regular simple graphs with
+      d >= 4 (and all connected d-regular simple graphs on n >= 4 vertices), proved by combining a
+      general subset-deletion inequality (handling arbitrary residual edges E(G[I]) and external
+      multi-hit/odd-degree vertices) with an exact finite Bernoulli weighted sum for even d >= 36,
+      distance-at-least-3 packing for even 4 <= d <= 34, and Lovasz's odd-degree theorem; and (ii)
+      the connected bounded-ratio bound p(G) <= (2/3 - 1 / (120000 * ratio^2)) * n + 1 for
+      Delta(G) <= ratio * avgDeg(G) (ratio >= 1, n >= 4), proved by adding a structural degree-2
+      path extraction lemma (handling open chains, closed loops, pendant triangles, and isolated
+      degree-2 vertices via K_{2,4} extraction, T-join pairing, and spanning-tree independent-set
+      pairing). Classical results reproved internally (Lovasz 1968, Pyber 1996, 4-cycle star bound,
+      Dean-Kouider 2000 Theorem 1) and the fixed-degree packing bounds for d = 6 and d = 8 are not
+      claimed as novel. Automated prior-art checks on 2026-12-05 across arXiv, OpenAlex, Palomar,
+      GitHub, Zenodo, and LeftToSolve found no published or formalized proof of a uniform-in-d
+      exact sub-2n/3 bound for all regular graphs d >= 4 or the Delta(G) <= K * avgDeg(G) bound;
+      global novelty beyond searched indexed sources as of 2026-12-05 is not claimed.
+  - title: "Erdos Problem #583 (Gallai's Path Decomposition Conjecture)"
+    contributors:
+      - name: Tibor Gallai
+        role: problem-proposer
+      - name: Paul Erdos
+        role: publisher
+    id: https://www.erdosproblems.com/583
+    type: web discussion
+    location: "Problem #583 (conjecture posed by T. Gallai, 1966; published in P. Erdos, 1968)"
+    relationship: background
+    note: >-
+      Open problem asking whether every connected finite simple graph on n vertices admits an
+      edge-disjoint decomposition into at most ceil(n/2) simple paths.
+  - title: "Gallai's conjecture for disconnected graphs"
+    authors:
+      - Nathaniel Dean
+      - Mekkia Kouider
+    id: https://www.sciencedirect.com/science/article/pii/S0012365X99001673
+    type: paper
+    location: "Discrete Mathematics 213(1-3) (2000), pp. 43-54 (Theorem 1 and Lemma 2.1)"
+    relationship: background
+    note: >-
+      Proves p(G) <= floor(u(G)/2) + floor(2 g(G)/3) <= floor(2n/3) for every finite simple graph,
+      where u(G) counts odd-degree vertices and g(G) counts non-isolated even-degree vertices;
+      Lemma 2.1 also directly implies the 4-cycle star bound (<= 5 paths). Both results are
+      reproved internally in CycleStar.lean and DeanKouider.lean as building blocks and are not
+      claimed as novel.
+  - title: "On path decompositions of graphs"
+    authors:
+      - L. Yan
+    type: other
+    location: "PhD thesis, Arizona State University (1998)"
+    relationship: background
+    note: >-
+      Independently established the universal upper bound p(G) <= floor(2n/3) for path
+      decompositions of finite simple graphs.
+  - title: "Path decompositions of Eulerian graphs"
+    authors:
+      - Yanan Chu
+      - Yan Wang
+    id: https://doi.org/10.1016/j.disc.2025.114830
+    type: paper
+    location: "Discrete Mathematics 349 (2026), 114830; arXiv:2510.12806"
+    relationship: background
+    note: >-
+      Proves in Lemmas 2.3-2.4 that s edge-disjoint cycles sharing a common vertex decompose into
+      at most s + ceil(s/6) simple paths (stronger than the s + ceil(s/4) cycle-star bound used
+      internally here), and uses distance-at-least-3 vertex deletion in Theorem 1.4. Combined with
+      greedy packing and Dean-Kouider, that approach yields d-dependent sub-2n/3 slopes
+      c(d) = Theta(1/d) -> 0 for fixed even d >= 4 (recovering the small-degree slopes for
+      d = 6 and d = 8). Our main regular-graph contribution removes the d-dependence via the
+      general subset-deletion inequality and finite Bernoulli averaging.
+  - title: "On covering of graphs"
+    authors:
+      - Laszlo Lovasz
+    type: paper
+    location: >-
+      In Theory of Graphs (Proc. Colloq., Tihany, 1966), Academic Press (1968), pp. 231-236
+    relationship: background
+    note: >-
+      Proves every n-vertex graph decomposes into at most floor(n/2) edge-disjoint paths and
+      cycles, and into n/2 simple paths when all vertex degrees are odd. Reproved internally in
+      DeanKouider.lean as a building block.
+  - title: "An upper bound for the path number of a graph"
+    authors:
+      - Alan Donald
+    id: https://doi.org/10.1002/jgt.3190040207
+    type: paper
+    location: "Journal of Graph Theory 4(2) (1980), pp. 189-201"
+    relationship: background
+    note: "Establishes the earlier universal upper bound p(G) <= floor(3n/4)."
+  - title: "Covering the Edges of a Connected Graph by Paths"
+    authors:
+      - L. Pyber
+    id: https://doi.org/10.1006/jctb.1996.0012
+    type: paper
+    location: "Journal of Combinatorial Theory, Series B 66(1) (1996), pp. 152-159"
+    relationship: background
+    note: >-
+      Proves p(G) <= n/2 when the subgraph induced by even-degree vertices is a forest; the
+      edge-disjoint forest theorem is reproved internally in DeanKouider.lean.
+  - title: "Path decompositions and Gallai's conjecture"
+    authors:
+      - Genghua Fan
+    id: https://doi.org/10.1016/j.jctb.2004.09.008
+    type: paper
+    location: "Journal of Combinatorial Theory, Series B 93(2) (2005), pp. 117-125"
+    relationship: background
+    note: >-
+      Improves path-decomposition bounds under block restrictions on the subgraph induced by
+      even-degree vertices and develops edge-switching techniques for star absorption.
+  - title: "Gallai's Conjecture For Graphs of Girth at Least Four"
+    authors:
+      - Peter Harding
+      - Sean McGuinness
+    id: https://doi.org/10.1002/jgt.21735
+    type: paper
+    location: "Journal of Graph Theory 75(3) (2014), pp. 256-274"
+    relationship: background
+    note: >-
+      Proves p(G) <= u(G)/2 + floor((g + 1) / (2g) * e(G)) <= floor(5n/8) for graphs of girth
+      g >= 4.
+  - title: "On path decompositions of 2k-regular graphs"
+    authors:
+      - Fabio Botler
+      - Andrea Jimenez
+    id: https://doi.org/10.1016/j.disc.2016.09.029
+    type: paper
+    location: "Discrete Mathematics 340(6) (2017), pp. 1405-1411"
+    relationship: background
+    note: >-
+      Proves p(G) <= n/2 for 2k-regular graphs (k >= 3) of girth at least 2k - 2 containing two
+      edge-disjoint perfect matchings.
+  - title: "Gallai's path decomposition conjecture for graphs of small maximum degree"
+    authors:
+      - Marthe Bonamy
+      - Thomas J. Perrett
+    id: https://doi.org/10.1016/j.disc.2019.01.005
+    type: paper
+    location: "Discrete Mathematics 342(5) (2019), pp. 1293-1299"
+    relationship: background
+    note: "Proves Gallai's conjecture for all connected simple graphs with maximum degree at most 5."
+  - title: "Path and cycle decompositions of dense graphs"
+    authors:
+      - Antonio Girao
+      - Bertille Granet
+      - Daniela Kuhn
+      - Deryk Osthus
+    id: https://doi.org/10.1112/jlms.12455
+    type: paper
+    location: >-
+      Journal of the London Mathematical Society 104(3) (2021), pp. 1085-1134; arXiv:1911.05501
+    relationship: background
+    note: >-
+      Establishes asymptotic n/2 + o(n) path decompositions for dense graphs with linear minimum
+      degree.
+  - title: "Approximate path decompositions of regular graphs"
+    authors:
+      - Richard Montgomery
+      - Alp Muyesser
+      - Alexey Pokrovskiy
+      - Benny Sudakov
+    id: https://arxiv.org/abs/2406.02514
+    type: paper
+    location: "arXiv:2406.02514 (2024)"
+    relationship: background
+    note: >-
+      Establishes approximate path decompositions of d-regular graphs leaving at most epsilon*n*d
+      uncovered edges (with degree thresholds depending on epsilon), without yielding an exact
+      sub-2n/3 decomposition.
+related_formalizations:
+  - id: >-
+      https://github.com/tomato414941/truth-mines/tree/dfa3d12ced0084043573dce0a50b78ccb8507e62/TruthMines/GallaiPathDecomposition
+    relationship: adapts
+    note: >-
+      Initial Lean 4.35.0 formalization in the truth-mines repository (landed at commit
+      dfa3d12ced0084043573dce0a50b78ccb8507e62) from which this standalone Lean 4.35.0
+      module-system package was extracted for Palomar Comparator verification.
+  - id: https://github.com/shaikidris/gallai-bowtie-removal
+    relationship: independent
+    note: >-
+      Palomar entry PALOMAR-2026-09-14-000005 formalizing Gallai's conjecture for graphs with
+      small bowtie boundaries; addresses an orthogonal structural class.
+  - id: https://github.com/shaikidris/gallai-two-exception
+    relationship: independent
+    note: >-
+      Palomar entry PALOMAR-2026-10-04-000006 formalizing Gallai's conjecture with two exceptional
+      even vertices; addresses an orthogonal structural class.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of the three Palomar Comparator-checked headline
+    theorems in Challenge.lean (gallai_regular_path_bound, gallai_connected_regular_path_bound,
+    gallai_connected_bounded_ratio_path_bound), together with pathNumber equivalents, the bounded
+    maximum-degree corollary, explicit d = 6 and d = 8 bounds, and a self-contained proof of
+    Dean-Kouider (2000) Theorem 1 in GallaiPathDecomposition/Main.lean. Uses only standard Lean
+    axioms [propext, Classical.choice, Quot.sound], zero native_decide, and zero sorry outside
+    Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: "GallaiPathDecomposition.gallai_regular_path_bound"
+      file: "GallaiPathDecomposition/Main.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+    - declaration: "GallaiPathDecomposition.gallai_connected_regular_path_bound"
+      file: "GallaiPathDecomposition/Main.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+    - declaration: "GallaiPathDecomposition.gallai_connected_bounded_ratio_path_bound"
+      file: "GallaiPathDecomposition/Main.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI-assisted proof construction, Lean 4.35.0 formalization over Mathlib, automated
+        statement-fidelity and literature audits, and standalone module-system packaging under
+        human supervision by Toru Tanaka.
+  notes: >-
+    Agentic LLM workflows assisted with discovering the subset-deletion averaging and degree-2
+    extraction arguments, writing the Lean 4.35.0 proofs over Mathlib, and packaging the
+    standalone Palomar Comparator repository under supervision by Toru Tanaka. Every proof
+    obligation is checked mechanically by the Lean 4.35.0 kernel with zero native_decide.
+fidelity:
+  divergences: >-
+    In Challenge.lean, each headline theorem is stated directly as the existence of an
+    edge-disjoint decomposition `parts : List (EdgePath G)` satisfying `IsPathDecomp G parts`
+    and the length upper bound, avoiding any auxiliary `Nat.find` or `sInf` totalization in the
+    trusted Challenge statement. This existential form is logically equivalent to the path-number
+    inequality `p(G) <= B` (and the `pathNumber` forms remain exported in
+    GallaiPathDecomposition/Main.lean). Each `EdgePath G` wraps a Mathlib `G.Walk src dst`
+    satisfying `walk.IsPath` and `0 < walk.length`, so paths are nonempty simple paths and
+    `IsPathDecomp G parts` asserts both pairwise edge-disjointness (`parts.Pairwise Disjoint`)
+    and exact edge coverage (`e in G.edgeFinset <-> exists p in parts, e in p.edgeFinset`). In
+    `gallai_regular_path_bound`, `d >= 4` excludes `d = 2` sharply because disconnected unions
+    `m K_3` attain `p(G) = 2n/3` (while `d in {0, 1, 3}` also satisfy the bound). In
+    `gallai_connected_regular_path_bound`, `n >= 4` excludes `K_3` sharply (`p(K_3) = 2 = 2n/3`),
+    and connectivity with `n >= 4` automatically rules out `d = 0`. In
+    `gallai_connected_bounded_ratio_path_bound`, `G.maxDegree * n <= ratio * (2 * |E(G)|)` is the
+    exact division-free equivalent of `Delta(G) <= ratio * avgDeg(G)` on connected graphs with
+    `n >= 4` (where every vertex has positive degree, `|E(G)| >= 3`, and `G.maxDegree` is the
+    exact maximum vertex degree).
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Automated statement-fidelity, literature, and Lean hygiene audit"
+    - "Standalone Lean 4.35.0 build, axiom, and Palomar Comparator verification"
+  notes: >-
+    No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
+    the workflow as responsible author and maintainer. Palomar Comparator checks the three
+    headline theorems listed in comparator.json; Lean 4.35.0 checks both those theorems and the
+    additional supporting/corollary theorems in GallaiPathDecomposition/Main.lean.
+alignment:
+  namespace: GallaiPathDecomposition
+  statements:
+    - source: "Uniform-in-d sub-(2/3)n path decomposition bound for regular graphs (d >= 4)"
+      lean: "GallaiPathDecomposition.gallai_regular_path_bound"
+      module: Challenge
+      status: proved
+      note: >-
+        Establishes that every d-regular finite simple graph G on n vertices with d >= 4 admits
+        a decomposition into pairwise edge-disjoint nonempty simple paths `parts` with
+        `3456 * parts.length <= 2303 * n` (slope 2/3 - 1/3456, independent of d and without
+        connectivity).
+    - source: "Uniform-in-d sub-(2/3)n path decomposition bound for connected regular graphs (n >= 4)"
+      lean: "GallaiPathDecomposition.gallai_connected_regular_path_bound"
+      module: Challenge
+      status: proved
+      note: >-
+        Establishes `3456 * parts.length <= 2303 * n` for every connected d-regular finite simple
+        graph on n >= 4 vertices across all degrees d (covering d = 2 cycles C_n with n >= 4 as
+        well as odd and higher even degrees).
+    - source: "Connected bounded-ratio sub-(2/3)n path decomposition bound (Delta(G) <= ratio * avgDeg(G))"
+      lean: "GallaiPathDecomposition.gallai_connected_bounded_ratio_path_bound"
+      module: Challenge
+      status: proved
+      note: >-
+        Establishes `(parts.length : Q) <= (2/3 - 1 / (120000 * ratio^2)) * n + 1` for every
+        rational ratio >= 1 and every connected finite simple graph on n >= 4 vertices with
+        `G.maxDegree * n <= ratio * (2 * |E(G)|)`.
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator)."
